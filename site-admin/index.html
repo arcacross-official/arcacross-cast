@@ -22,12 +22,13 @@
 .publish-card p{font-size:15px;color:#f0e4ce}
 .publish-card button{font-size:16px;padding:12px 25px;margin-top:14px}
 @media(max-width:550px){.topic-dialog{padding:12px}.topic-thumb{width:52px;height:64px}.publish-card h2{font-size:23px}}
-</style></head><body><div class="sticky"><div class="wrap row" style="padding:0"><strong>⚜ ARCACROSS 公式サイト管理</strong><div><a class="btn" href="../public/" target="_blank">公式サイト ↗</a> <button id="logout" class="secondary hidden">ログアウト</button></div></div></div><main class="wrap"><section id="loginPanel" class="panel"><h2>管理者ログイン</h2><p>店舗用と同じFirebase管理者アカウントでログインしてください。</p><label>メールアドレス<input id="email" type="email" autocomplete="username"></label><label>パスワード<input id="password" type="password" autocomplete="current-password"></label><button id="login">ログイン</button><p id="loginMsg"></p></section><section id="editor" class="hidden"><div class="row"><div><h1>公式サイト編集</h1><p>下書き編集 → プレビュー → 公開。公開時にFirestoreへ保存します。</p></div><button id="publish">変更を公開する</button></div><p id="message" class="notice">読み込み中…</p><div class="panel"><h2>ページ構成・順番</h2><p>≡ をドラッグして並び替え。上下ボタンでも移動できます。</p><div id="sections"></div></div><div class="panel"><h2>CONCEPT</h2><label>世界観・コンセプト<textarea id="concept" rows="6"></textarea></label></div><div class="panel"><div class="row"><h2>TOPICS｜お知らせ・イベント</h2><button id="addEvent">＋ TOPICS追加</button></div><p>TOPICSはキャスト下に表示。⭐注目にチェックするとCONCEPT直下にも表示されます。画像は1〜2枚登録可能。終了日を設定すると過去TOPICSに移動します。</p><div id="featuredOrder" class="item"></div><div id="topicFilters" class="topic-toolbar"></div><div id="events" class="topic-list"></div></div><div class="panel"><div class="row"><h2>SYSTEM｜料金プラン</h2><button id="addPlan">＋ プラン追加</button></div><div id="plans"></div><label>注意事項<textarea id="notices" rows="7"></textarea></label></div><div class="panel"><h2>ACCESS</h2><label>営業時間<input id="hours"></label><label>所在地<input id="address"></label><label>GoogleマップURL<input id="mapUrl" placeholder="https://maps.google.com/..."></label><label>公式Instagram URL<input id="instagram" placeholder="https://www.instagram.com/..."></label></div><div class="panel"><div class="row"><h2>追加コンテンツ</h2><button id="addBlock">＋ 画像・文章ブロック</button></div><p>画像や文章を好きなセクションの下へ追加できます。</p><div id="blocks"></div></div><div class="panel"><h2>プレビュー</h2><p>保存前の下書きをプレビュー表示します。</p><button id="preview">下書きをプレビュー</button><iframe id="previewFrame" class="preview hidden" title="プレビュー"></iframe></div><div class="row"><button id="publishBottom">変更を公開する</button><span class="muted">店舗用キャスト管理画面は変更しません。</span></div></section></main><div id="topicModal" class="topic-modal hidden" role="dialog" aria-modal="true" aria-label="TOPICS編集"><div class="topic-dialog"><div class="topic-modal-header row"><h2 id="topicModalTitle">TOPICS編集</h2><button id="closeTopic" class="secondary">✕ 閉じる</button></div><div id="topicEditBody"></div></div></div><div id="publishOverlay" class="publish-overlay hidden" role="alertdialog" aria-modal="true"><div class="publish-card"><div id="publishSymbol" class="publish-symbol">✨</div><h2 id="publishTitle">公開しました！</h2><p id="publishDetail">公式サイトに変更を反映しました。</p><button id="dismissPublish">OK！</button></div></div><script type="module">
+</style></head><body><div class="sticky"><div class="wrap row" style="padding:0"><strong>⚜ ARCACROSS 公式サイト管理</strong><div><a class="btn" href="../public/" target="_blank">公式サイト ↗</a> <button id="logout" class="secondary hidden">ログアウト</button></div></div></div><main class="wrap"><section id="loginPanel" class="panel"><h2>管理者ログイン</h2><p>店舗用と同じFirebase管理者アカウントでログインしてください。</p><label>メールアドレス<input id="email" type="email" autocomplete="username"></label><label>パスワード<input id="password" type="password" autocomplete="current-password"></label><button id="login">ログイン</button><p id="loginMsg"></p></section><section id="editor" class="hidden"><div class="row"><div><h1>公式サイト編集</h1><p>下書き編集 → プレビュー → 公開。公開時にFirestoreへ保存します。</p></div><button id="publish">変更を公開する</button></div><p id="message" class="notice">読み込み中…</p><div class="panel"><h2>ページ構成・順番</h2><p>≡ をドラッグして並び替え。上下ボタンでも移動できます。</p><div id="sections"></div></div><div class="panel"><h2>CONCEPT</h2><label>世界観・コンセプト<textarea id="concept" rows="6"></textarea></label></div><div class="panel"><div class="row"><h2>TOPICS｜お知らせ・イベント</h2><div><button id="migrateTopicImages" class="secondary">🖼 TOPICS画像をStorageへ一括移行</button> <button id="addEvent">＋ TOPICS追加</button></div></div><p>TOPICSはキャスト下に表示。⭐注目にチェックするとCONCEPT直下にも表示されます。画像は1〜2枚登録可能。終了日を設定すると過去TOPICSに移動します。</p><div id="featuredOrder" class="item"></div><div id="topicFilters" class="topic-toolbar"></div><div id="events" class="topic-list"></div></div><div class="panel"><div class="row"><h2>SYSTEM｜料金プラン</h2><button id="addPlan">＋ プラン追加</button></div><div id="plans"></div><label>注意事項<textarea id="notices" rows="7"></textarea></label></div><div class="panel"><h2>ACCESS</h2><label>営業時間<input id="hours"></label><label>所在地<input id="address"></label><label>GoogleマップURL<input id="mapUrl" placeholder="https://maps.google.com/..."></label><label>公式Instagram URL<input id="instagram" placeholder="https://www.instagram.com/..."></label></div><div class="panel"><div class="row"><h2>追加コンテンツ</h2><button id="addBlock">＋ 画像・文章ブロック</button></div><p>画像や文章を好きなセクションの下へ追加できます。</p><div id="blocks"></div></div><div class="panel"><h2>プレビュー</h2><p>保存前の下書きをプレビュー表示します。</p><button id="preview">下書きをプレビュー</button><iframe id="previewFrame" class="preview hidden" title="プレビュー"></iframe></div><div class="row"><button id="publishBottom">変更を公開する</button><span class="muted">店舗用キャスト管理画面は変更しません。</span></div></section></main><div id="topicModal" class="topic-modal hidden" role="dialog" aria-modal="true" aria-label="TOPICS編集"><div class="topic-dialog"><div class="topic-modal-header row"><h2 id="topicModalTitle">TOPICS編集</h2><button id="closeTopic" class="secondary">✕ 閉じる</button></div><div id="topicEditBody"></div></div></div><div id="publishOverlay" class="publish-overlay hidden" role="alertdialog" aria-modal="true"><div class="publish-card"><div id="publishSymbol" class="publish-symbol">✨</div><h2 id="publishTitle">公開しました！</h2><p id="publishDetail">公式サイトに変更を反映しました。</p><button id="dismissPublish">OK！</button></div></div><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js';
-import {getFirestore,doc,getDoc,setDoc} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
+import {getFirestore,doc,getDoc,setDoc,collection,getDocs} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
+import {getStorage,ref,uploadBytes,getDownloadURL} from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-storage.js';
 
-const app=initializeApp({apiKey:'AIzaSyBOqWP2_wwVUkCXZH5eoGzRL0mFgSLLGPE',authDomain:'arcacross-cast.firebaseapp.com',projectId:'arcacross-cast',storageBucket:'arcacross-cast.firebasestorage.app',messagingSenderId:'39349991153',appId:'1:39349991153:web:c21e678558415530075b50'});const auth=getAuth(app),db=getFirestore(app),siteRef=doc(db,'siteContent','main');
+const app=initializeApp({apiKey:'AIzaSyBOqWP2_wwVUkCXZH5eoGzRL0mFgSLLGPE',authDomain:'arcacross-cast.firebaseapp.com',projectId:'arcacross-cast',storageBucket:'arcacross-cast.firebasestorage.app',messagingSenderId:'39349991153',appId:'1:39349991153:web:c21e678558415530075b50'});const auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),siteRef=doc(db,'siteContent','main');
 const DEFAULTS={"concept": "アルカクロス。それは、どこかにある不思議な大陸。決して帰ることのできない美しき迷宮…。異世界に迷い込んだお嬢様に、ひとときの安らぎをもたらすため、我らナイトが心ゆくまでお仕え致します。", "plans": [{"title": "チャージ制", "price": "60分 1,000円（税込1,100円）", "description": "延長30分 500円（税込550円）／60分毎に1オーダー・自動延長制"}, {"title": "飲み放題制", "price": "60分 3,000円（税込3,300円）", "description": "60分単位の自動延長制"}, {"title": "異世界迷宮セット（初回限定）", "price": "3,000円（税込3,300円）", "description": "チャージ60分＋ドリンク1杯＋キャストリボン杯＋2ショットチェキ1枚。ドリンク・キャストリボンは各1,000円以内。"}, {"title": "異世界満喫セット（お一人様1回）", "price": "10,000円（税込11,000円）", "description": "チャージ60分＋1万円以内のボトル1本"}], "notices": "ご来店時に身分証のご提示をお願いしております。\n身分証をご提示いただけない場合は、ご入店をお断りする場合があります。\n店内は全面禁煙です。\n混雑時は2時間制となる場合があります。", "hours": "19:00〜24:00（L.O.23:30）", "address": "", "mapUrl": "", "instagram": "", "sections": ["concept", "events", "cast", "system", "access"], "events": [], "blocks": []};let data=structuredClone(DEFAULTS),dirty=false;const $=id=>document.getElementById(id);const sectionNames={concept:'CONCEPT｜世界観',events:'TOPICS｜お知らせ',cast:'CAST｜キャスト',system:'SYSTEM｜料金',access:'ACCESS｜店舗案内'};
 function mk(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function btn(text,fn,cls='secondary'){const b=mk('button',text,cls);b.type='button';b.onclick=fn;return b}
@@ -43,6 +44,33 @@ function renderPlans(){const c=$('plans');c.replaceChildren();data.plans.forEach
 const IMAGE_PREFIX='arcimg:';
 function imageRef(url){return typeof url==='string'&&url.startsWith(IMAGE_PREFIX)}
 function topicImageDoc(id){return doc(db,'siteContent','topicImage_'+id)}
+const isDataUrl=v=>typeof v==='string'&&v.startsWith('data:image/');
+function dataUrlToBlob(dataUrl){const [head,body]=dataUrl.split(',');const mime=(head.match(/data:([^;]+)/)||[])[1]||'image/jpeg';const bin=atob(body);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:mime})}
+// TOPICS/ブロック画像をStorageへ保存し、ダウンロードURLを返す。失敗時はnull（呼び出し側でdata URLにフォールバック）。
+async function uploadTopicImage(dataUrl,id){const blob=dataUrlToBlob(dataUrl);const ext=blob.type==='image/webp'?'webp':blob.type==='image/png'?'png':'jpg';const r=ref(storage,'site/topic-'+id+'.'+ext);await uploadBytes(r,blob,{contentType:blob.type});return getDownloadURL(r)}
+let migratingTopicImages=false;
+async function migrateTopicImages(){
+ if(!auth.currentUser){alert('ログインしてください');return}
+ if(migratingTopicImages)return;
+ migratingTopicImages=true;const btn=$('migrateTopicImages');if(btn)btn.disabled=true;
+ try{
+  status('TOPICS画像を確認しています…');
+  const snap=await getDocs(collection(db,'siteContent'));
+  const targets=snap.docs.filter(d=>d.id.startsWith('topicImage_')&&isDataUrl(d.data().data));
+  if(!targets.length){status('移行対象のTOPICS画像はありません（すべてStorage保存済みです）');return}
+  if(!confirm('TOPICS画像'+targets.length+'枚をFirebase Storageへ移行しますか？\n表示はそのまま、保存先だけが変わります。')){status('移行をキャンセルしました');return}
+  let done=0;const failed=[];
+  for(const d of targets){
+   const id=d.id.slice('topicImage_'.length);
+   try{const url=await uploadTopicImage(d.data().data,id);await setDoc(d.ref,{data:url,migratedAt:Date.now()},{merge:true})}
+   catch(e){console.error(e);failed.push(id)}
+   done++;status('TOPICS画像を移行中… '+done+' / '+targets.length+'枚');
+  }
+  status('TOPICS画像の移行が完了しました（'+done+'枚処理'+(failed.length?'／失敗'+failed.length+'枚は元のままです':'')+'）',failed.length>0);
+ }catch(e){status('移行に失敗：'+e.message,true)}
+ finally{migratingTopicImages=false;if(btn)btn.disabled=false}
+}
+
 async function imagePreview(img,url){
  if(!imageRef(url)){img.src=url;return}
  try{const snap=await getDoc(topicImageDoc(url.slice(IMAGE_PREFIX.length)));if(snap.exists())img.src=snap.data().data||'';else img.alt='画像が見つかりません'}
@@ -70,15 +98,18 @@ function uploadField(images,onAdd,limit=2){
   const files=Array.from(input.files||[]);
   if(images.length+files.length>limit){status('画像は最大'+limit+'枚までです。',true);return}
   input.disabled=true;status('画像を圧縮・保存しています…');
+  const warnings=[];
   try{for(const file of files){const dataUrl=await compressTopicImage(file);
    const id=crypto.randomUUID().replace(/-/g,'');
-   await setDoc(topicImageDoc(id),{data:dataUrl,createdAt:Date.now()});
+   let stored=dataUrl;
+   try{stored=await uploadTopicImage(dataUrl,id)}catch(e){console.error('Storageアップロード失敗',e);warnings.push('Storage保存に失敗した画像は従来形式で保存しました')}
+   await setDoc(topicImageDoc(id),{data:stored,createdAt:Date.now()});
    onAdd(IMAGE_PREFIX+id)
-  }dirty=true;render();if(editingTopic>=0)openTopic(editingTopic);status('画像を保存しました。「変更を公開する」で反映してください。')}
+  }dirty=true;render();if(editingTopic>=0)openTopic(editingTopic);status('画像を保存しました。「変更を公開する」で反映してください。'+(warnings.length?' ⚠ '+warnings.join('／'):''),warnings.length>0)}
   catch(err){render();if(editingTopic>=0)openTopic(editingTopic);status('画像の保存に失敗：'+err.message+'（Firestoreの画像保存権限を確認してください）',true)}
  };
  w.append(input);
- images.forEach((url,i)=>{const row=mk('div',undefined,'row');const img=mk('img',undefined,'preview-image');imagePreview(img,url);row.append(img,btn('画像を外す',()=>{images.splice(i,1);dirty=true;render()},'danger'));w.append(row)});
+ images.forEach((url,i)=>{const row=mk('div',undefined,'row');const img=mk('img',undefined,'preview-image');img.loading='lazy';img.decoding='async';imagePreview(img,url);row.append(img,btn('画像を外す',()=>{images.splice(i,1);dirty=true;render()},'danger'));w.append(row)});
  return w
 }
 let topicFilter='upcoming',editingTopic=-1,publishing=false;
@@ -132,7 +163,7 @@ function renderEvents(){
  if(!visible.length){c.append(mk('p','この分類にはまだTOPICSがありません。'));return}
  visible.forEach(({e,i})=>{
   const b=mk('button',undefined,'topic-card');b.type='button';b.onclick=()=>openTopic(i);
-  const img=mk('img',undefined,'topic-thumb');img.alt='';if(e.images?.[0])imagePreview(img,e.images[0]);
+  const img=mk('img',undefined,'topic-thumb');img.loading='lazy';img.decoding='async';img.alt='';if(e.images?.[0])imagePreview(img,e.images[0]);
   const d=mk('div',undefined,'topic-details');d.append(mk('strong',e.title||'タイトル未設定'),mk('small',e.date||'開催日時未設定'),mk('span',topicGroup(e)==='hidden'?'非公開':topicGroup(e)==='past'?'過去イベント':'公開中','topic-pill'));
   b.append(img,d,mk('span','編集 ›'));c.append(b)
  })
@@ -140,6 +171,7 @@ function renderEvents(){
 function renderBlocks(){const c=$('blocks');c.replaceChildren();data.blocks.forEach((b,i)=>{const box=mk('div',undefined,'item');const h=reorderBox(data.blocks,i,b.type==='image'?'画像ブロック':'文章ブロック',render);h.append(btn('削除',()=>{data.blocks.splice(i,1);dirty=true;render()},'danger'));box.append(h);const select=mk('select');for(const id of data.sections){const o=mk('option',sectionNames[id]);o.value=id;select.append(o)}select.value=b.section;select.onchange=()=>{b.section=select.value;dirty=true};box.append(mk('label','表示位置'),select);box.append(checkbox('表示する',b.visible!==false,v=>b.visible=v));const type=mk('select');for(const t of ['image','text']){const o=mk('option',t==='image'?'画像＋文章':'文章のみ');o.value=t;type.append(o)}type.value=b.type;type.onchange=()=>{b.type=type.value;dirty=true;render()};box.append(mk('label','ブロック種類'),type);if(b.type==='image')box.append(uploadField(b.src?[b.src]:[],src=>b.src=src),field('画像URL',b.src||'',v=>b.src=v));box.append(field('本文・説明',b.text||'',v=>b.text=v,true));c.append(box)})}
 function render(){renderSections();renderPlans();renderFeaturedOrder();renderEvents();renderBlocks();for(const id of ['concept','notices','hours','address','mapUrl','instagram'])$(id).value=data[id]||''}
 for(const id of ['concept','notices','hours','address','mapUrl','instagram'])$(id).oninput=e=>{data[id]=e.target.value;dirty=true};
+$('migrateTopicImages').onclick=migrateTopicImages;
 $('addEvent').onclick=()=>{data.events.unshift({title:'',date:'',description:'',link:'',images:[],endDate:'',published:true,pinned:false,featuredOrder:null});dirty=true;topicFilter='upcoming';render();openTopic(0)};
 $('addPlan').onclick=()=>{data.plans.push({title:'',price:'',description:''});dirty=true;render()};
 $('addBlock').onclick=()=>{data.blocks.push({type:'image',section:'events',src:'',text:'',visible:true});dirty=true;render()};
